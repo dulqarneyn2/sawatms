@@ -1,0 +1,1292 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SAWA-TMS | Executive Reports</title>
+<style>
+:root{--ink:#162d3c;--muted:#506776;--accent:#086b60;--nav:#102a32;--rule:#dce7e9;--paper:#fff;--bg:#f3f7f8;--soft:#e7f3ef}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,sans-serif}a{color:inherit}button,input{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #4eaba0;outline-offset:3px}
+header{background:var(--nav);color:#f0fbf8;padding:15px clamp(22px,5vw,76px);display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{font-size:21px;font-weight:800;letter-spacing:-.04em}.brand b{color:#88e1cb}.header-meta{font-size:14px;color:#c1d6d6}main{max-width:1510px;margin:auto;padding:32px clamp(18px,5vw,76px) 55px}h1,h2,h3,p{margin:0}h1{font-size:clamp(34px,5vw,51px);line-height:1.08;letter-spacing:-.06em}h2{font-size:21px;letter-spacing:-.025em}.heading{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:20px}.subtitle{margin-top:6px;color:var(--muted)}.eyebrow{color:var(--accent);font-size:13px;font-weight:750;margin-bottom:5px}.filters{display:flex;gap:10px;flex-wrap:wrap;align-items:end}.field{display:grid;gap:3px;color:var(--muted);font-size:13px;font-weight:650}input{border:1px solid #bdd0d4;background:white;color:var(--ink);padding:7px 9px;border-radius:8px}.btn{background:white;border:1px solid #cbdadc;color:var(--ink);padding:7px 11px;border-radius:8px;font-weight:650;font-size:14px;white-space:nowrap}.btn:hover{border-color:var(--accent);color:var(--accent)}.primary{background:var(--accent);border-color:var(--accent);color:white}.primary:hover{color:white;background:#054e46}.period{color:var(--muted);font-size:13px;margin:14px 0 12px}.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.metric,.panel{background:var(--paper);border:1px solid var(--rule);border-radius:13px}.metric{padding:14px}.metric strong{display:block;font-size:clamp(21px,3vw,31px);letter-spacing:-.045em;line-height:1.2;margin:4px 0}.metric a{font-size:13px;color:var(--accent);text-underline-offset:3px}.metric-label,.note{font-size:13px;color:var(--muted)}.panel{margin-top:15px;overflow:hidden}.panel-head{padding:14px 17px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.actions{display:flex;gap:6px;flex-wrap:wrap}.chart-frame{overflow:auto;padding:0 16px 15px}.chart{display:grid;grid-template-columns:repeat(12,minmax(38px,1fr));height:183px;gap:8px;min-width:576px}.month{display:grid;grid-template-rows:1fr 23px;gap:5px;min-width:0;text-align:center;color:var(--muted);font-size:12px}.bars{display:flex;align-items:flex-end;justify-content:center;gap:4px;background:repeating-linear-gradient(to top,transparent 0 31px,#e4edef 31px 32px);border-bottom:1px solid #d1e0e0}.bars span{width:26%;max-width:30px;min-height:1px;background:#087b6a;border-radius:4px 4px 0 0}.bars span+span{background:#83b6d6}.legend{display:flex;gap:12px;color:var(--muted);font-size:13px}.legend span::before{content:"";width:9px;height:9px;display:inline-block;margin-right:5px;border-radius:2px;background:#087b6a}.legend span+span::before{background:#83b6d6}.jump{display:flex;gap:7px;flex-wrap:wrap;margin:18px 0 3px}.jump a{background:var(--soft);color:#0d554b;border-radius:7px;padding:5px 8px;text-decoration:none;font-weight:650;font-size:13px}.jump a:hover{text-decoration:underline}.scroll{overflow:auto}table{border-collapse:collapse;width:100%;white-space:nowrap}th,td{text-align:right;padding:9px 14px;border-top:1px solid var(--rule);font-variant-numeric:tabular-nums;font-size:14px}th:first-child,td:first-child{text-align:left}thead{background:#edf4f5}thead th{color:#3b5967;font-weight:720}tfoot{background:var(--soft);font-weight:800}.table-note{padding:9px 17px;color:var(--muted);font-size:13px}.empty{padding:16px}.report{scroll-margin-top:12px}
+.workspace-nav{display:flex;gap:7px;border-bottom:1px solid var(--rule);margin:0 0 23px}
+.workspace-nav button{padding:9px 14px;border:0;border-bottom:3px solid transparent;background:transparent;color:var(--muted);font-weight:700}
+.workspace-nav button[aria-pressed=true]{border-color:var(--accent);color:var(--accent)}
+[hidden]{display:none!important}.audit td,.audit th{text-align:left;white-space:normal;vertical-align:top}
+.audit-wrap{overflow:auto}.audit{min-width:690px}.audit.driver-list{min-width:1140px}.audit.equipment-list{min-width:1040px}.audit tbody td{line-height:1.55}
+.filters select{font:inherit;border:1px solid #bdd0d4;background:white;color:var(--ink);padding:7px 9px;border-radius:8px}
+.filters select:focus-visible{outline:3px solid #4eaba0;outline-offset:3px}
+#auditDateForm{margin-top:16px}.audit-choice{min-width:min(100%,235px)}
+#auditFilterMessage{margin-top:8px;color:#8a2829}#message{min-height:1.3em;color:#8a2829;font-size:13px;margin-top:5px}
+@media(max-width:760px){main{padding-top:21px}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.header-meta{display:none}.filters{gap:7px}}
+.report-company{display:flex;align-items:center;gap:12px;padding:14px 17px;border-bottom:1px solid var(--rule)}
+.company-logo{flex:none;display:grid;place-items:center;width:42px;height:42px;border-radius:8px;background:var(--accent);color:white;font-size:17px;font-weight:800;letter-spacing:-.03em}
+.company-name{font-size:15px;font-weight:750}.company-details{font-size:13px;color:var(--muted)}
+.safety-nav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.safety-nav [aria-pressed=true]{background:var(--soft);border-color:var(--accent);color:var(--accent)}
+.alert-filters{margin-top:16px}.alert-status{display:inline-block;padding:2px 8px;border-radius:6px;background:#edf4f5;font-size:13px}
+.alert-status[data-status="Overdue"]{background:#fde8e6;color:#8e2526}
+.alert-status[data-status="Due today"],.alert-status[data-status="Due in 1–7 days"]{background:#fff1d6;color:#77520d}
+.alert-status[data-status="Due in 8–30 days"]{background:var(--soft);color:#0d554b}
+.truck-filters{padding:0 17px 14px}.truck-filters select{min-width:145px}
+.document-filters {margin-top:16px;align-items:end}.document-filters select{max-width:228px}
+.document-picker{position:relative;min-width:135px}
+.document-picker summary{padding:7px 10px;border:1px solid #bdd0d4;background:white;color:var(--ink);border-radius:8px;cursor:pointer}
+.document-picker-options{position:absolute;z-index:2;top:100%;left:0;min-width:215px;max-height:230px;overflow:auto;padding:8px;background:white;border:1px solid #bdd0d4;border-radius:8px;box-shadow:0 7px 18px #102a3220}
+.document-picker-options label{display:flex;gap:8px;align-items:center;padding:5px 3px}
+.document-message{color:#8a2829}.workspace-nav{flex-wrap:wrap}
+.ifta-period-link{padding:0;border:0;background:transparent;color:var(--accent);font:inherit;font-weight:700;text-decoration:underline;text-underline-offset:3px;text-align:left}
+.ifta-period-link:hover{color:var(--ink)}
+.history-shortcut{display:inline-block;margin:0 0 12px;color:var(--accent);font-size:13px;font-weight:700}
+</style>
+</head>
+<body>
+<header><span class="brand"><b>SAWA</b>-TMS</span><span class="header-meta" id="headerLocation">Reports / Executive</span></header>
+<main>
+<nav class="workspace-nav" aria-label="Reporting sections">
+  <button type="button" id="showExecutive" aria-pressed="true">Executive</button>
+  <button type="button" id="showFinancial" aria-pressed="false">Financial</button>
+  <button type="button" id="showAudit" aria-pressed="false">Safety &amp; Compliance</button>
+  <button type="button" id="showIFTA" aria-pressed="false">IFTA</button>
+  <button type="button" id="showDocuments" aria-pressed="false">Document Center</button>
+</nav>
+<a class="history-shortcut" href="#reportHistory">Previously Generated Reports</a>
+<section id="executiveView">
+  <div class="heading"><div><p class="eyebrow">EXECUTIVE REPORTS</p><h1>Company Growth &amp; Health</h1><p class="subtitle">Monthly reporting · sample carrier data</p></div>
+  <form id="dateForm" class="filters"><label class="field">Report Type<select id="executiveType"></select></label><label class="field">From<input type="date" id="from" required></label><label class="field">To<input type="date" id="to" required></label><button class="btn primary">Apply Dates</button></form></div>
+  <div id="message" role="status"></div>
+  <p id="period" class="period"></p>
+  <div id="metrics" class="metrics"></div>
+  <section class="panel" id="executiveTrend"><div id="chartCompany"></div><div class="panel-head"><div><h2>Revenue &amp; Net Profit Trend</h2><p id="chartPeriod" class="note"></p></div><div class="legend"><span>Paid carrier revenue</span><span>Net profit</span></div></div><div class="chart-frame"><div id="chart" class="chart" role="img"></div></div></section>
+  <nav id="jump" class="jump" aria-label="Jump to report"></nav>
+  <div id="reports"></div>
+</section>
+<section id="financialView" hidden>
+ <div class="heading"><div><p class="eyebrow">FINANCIAL REPORTS</p><h1>Financial</h1><p class="subtitle">Payment activity, invoices, and statements · Sample data</p></div></div>
+ <form class="filters alert-filters" id="financialFilters">
+  <label class="field audit-choice">Report<select id="financialReport"></select></label>
+  <label class="field audit-choice"><span id="financialScopeLabel">Payee</span><select id="financialScope"></select></label>
+  <label class="field">From<input type="date" id="financialFrom" required></label>
+  <label class="field">To<input type="date" id="financialTo" required></label>
+  <button type="submit" class="btn primary">Apply Dates</button>
+ </form>
+ <p class="note" id="financialMessage" role="status"></p>
+ <section class="panel">
+  <div id="financialCompany"></div>
+  <div class="panel-head">
+   <div><h2 id="financialTitle"></h2><p class="note" id="financialPeriod" role="status"></p></div>
+   <div class="actions"><button type="button" class="btn" id="financialSave">Save Report</button><button type="button" class="btn" id="financialPDF">Download PDF</button><button type="button" class="btn" id="financialCSV">Download CSV</button></div>
+  </div>
+  <div id="financialResults"></div>
+ </section>
+</section>
+<section id="safetyView" hidden aria-label="Safety &amp; Compliance">
+<nav class="safety-nav" aria-label="Safety &amp; Compliance sections">
+ <button class="btn" type="button" id="showReadiness" aria-pressed="true">Audit Readiness</button>
+ <button class="btn" type="button" id="showAlerts" aria-pressed="false">Alerts</button>
+</nav>
+<section id="auditView">
+ <div class="heading"><div><p class="eyebrow">SAFETY &amp; COMPLIANCE</p><h1>Audit Readiness</h1><p class="subtitle">Onsite safety audit reports · Sample data.</p></div></div>
+ <form id="auditDateForm" class="filters">
+  <label class="field audit-choice">Report<select id="auditReport"></select></label>
+  <label class="field audit-choice"><span id="auditScopeLabel">Driver or unit</span><select id="auditScope"></select></label>
+  <label class="field">Audit Date<input type="date" id="auditDate" required></label>
+  <label class="field">Evidence From<input type="date" id="evidenceFrom"></label>
+  <label class="field">Evidence To<input type="date" id="evidenceTo"></label>
+  <button class="btn primary">Generate Report</button>
+ </form>
+ <p id="auditFilterMessage" class="note" role="status"></p>
+ <section class="panel">
+  <div id="auditCompany"></div>
+  <div class="panel-head">
+   <div><h2 id="auditTitle"></h2><p id="auditPeriod" class="note"></p></div>
+   <div class="actions"><button type="button" class="btn" id="auditSave">Save Report</button><button class="btn" type="button" id="auditPDF">Download PDF</button><button class="btn" type="button" id="auditCSV">Download CSV</button></div>
+  </div>
+  <div class="audit-wrap"><table class="audit" id="auditTable"><thead id="auditColumns"></thead><tbody id="auditRows"></tbody><tfoot id="auditTotal"></tfoot></table></div>
+  <p class="table-note" id="auditNote"></p>
+ </section>
+</section>
+<section id="alertsView" hidden>
+ <div class="heading"><div><p class="eyebrow">SAFETY &amp; COMPLIANCE</p><h1>Alerts</h1><p class="subtitle">Driver, equipment, and company deadlines · Sample due dates</p></div></div>
+ <div class="filters alert-filters">
+  <label class="field">Category<select id="alertCategory"><option value="">All categories</option><option>Company</option><option>Driver</option><option>Equipment</option></select></label>
+  <label class="field">Status<select id="alertStatus"><option value="">All statuses</option><option>Overdue</option><option>Due today</option><option>Due in 1–7 days</option><option>Due in 8–30 days</option><option>Upcoming</option></select></label>
+  <label class="field">As of<input type="date" id="alertAsOf" required></label>
+ </div>
+ <section class="panel">
+  <div id="alertCompany"></div>
+  <div class="panel-head">
+   <div><h2>Compliance deadlines</h2><p class="note" id="alertPeriod" role="status"></p></div>
+   <div class="actions"><button type="button" class="btn" id="alertSave">Save Report</button><button class="btn" type="button" id="alertPDF">Download PDF</button><button class="btn" type="button" id="alertCSV">Download CSV</button></div>
+  </div>
+  <div class="audit-wrap"><table class="audit" aria-label="Compliance deadlines">
+   <thead id="alertColumns"></thead><tbody id="alertRows"></tbody><tfoot id="alertTotal"></tfoot>
+  </table></div>
+  <p class="table-note" id="alertNote"></p>
+ </section>
+</section>
+</section>
+<section id="iftaView" hidden>
+ <div class="heading"><div><p class="eyebrow">FUEL TAX REPORTS</p><h1>IFTA</h1><p class="subtitle">Mileage and gallons by state · Sample data</p></div></div>
+ <form class="filters alert-filters" id="iftaFilters">
+  <label class="field">From<input type="date" id="iftaFrom" required></label>
+  <label class="field">To<input type="date" id="iftaTo" required></label>
+  <div class="field"><span id="iftaUnitLabel">Trucks</span><details class="document-picker" id="iftaTruckPicker">
+   <summary id="iftaUnitSummary" aria-labelledby="iftaUnitLabel iftaUnitSummary">All trucks</summary><div class="document-picker-options" id="iftaUnits"></div>
+  </details></div>
+  <button type="submit" class="btn primary">Generate &amp; Save Report</button>
+ </form>
+ <p class="note document-message" id="iftaMessage" role="status"></p>
+ <section class="panel">
+  <div id="iftaCompany"></div>
+  <div class="panel-head">
+   <div><h2>IFTA Mileage &amp; Fuel</h2><p id="iftaPeriod" class="note" role="status"></p></div>
+   <div class="actions"><button type="button" class="btn" id="iftaPDF">Download PDF</button><button type="button" class="btn" id="iftaCSV">Download CSV</button></div>
+  </div>
+  <div id="iftaResults"></div>
+ </section>
+</section>
+<section id="documentsView" hidden>
+ <div class="heading"><div><p class="eyebrow">REPORTS</p><h1>Document Center</h1><p class="subtitle">Browse records from the TMS modules that own them. Prototype preview uses sample data.</p></div></div>
+ <form class="filters document-filters" id="documentFilters">
+  <label class="field">Search<input type="search" id="documentSearch" placeholder="File name or keyword"></label>
+  <div class="field" id="documentUnitFilter"><span id="documentUnitLabel">Trucks / equipment</span><details class="document-picker">
+   <summary id="documentUnitSummary" aria-labelledby="documentUnitLabel documentUnitSummary">All units</summary><div class="document-picker-options" id="documentUnits"></div>
+  </details></div>
+  <div class="field" id="documentDriverFilter"><span id="documentDriverLabel">Drivers</span><details class="document-picker">
+   <summary id="documentDriverSummary" aria-labelledby="documentDriverLabel documentDriverSummary">All drivers</summary><div class="document-picker-options" id="documentDrivers"></div>
+  </details></div>
+  <label class="field">Category<select id="documentCategory"></select></label>
+  <label class="field">Document / report<select id="documentType"></select></label>
+  <label class="field" id="documentStatusFilter">Document status<select id="documentStatus">
+   <option value="">All statuses</option><option>On file</option><option>Missing</option><option>Expiring</option><option>Expired</option>
+  </select></label>
+  <label class="field"><span id="documentFromLabel">Document From</span><input type="date" id="documentFrom"></label>
+  <label class="field"><span id="documentToLabel">Document To</span><input type="date" id="documentTo"></label>
+  <button class="btn" type="button" id="resetDocumentFilters">Clear filters</button>
+ </form>
+ <p class="note document-message" id="documentMessage" role="status"></p>
+ <section class="panel">
+  <div id="documentCompany"></div>
+  <div class="panel-head">
+   <div><h2 id="documentTitle">Documents</h2><p class="note" id="documentPeriod" role="status"></p><p class="note" id="documentSource"></p></div>
+   <div class="actions"><button type="button" class="btn" id="documentSave">Save Report</button><button type="button" class="btn" id="documentPDF">Download PDF</button><button type="button" class="btn" id="documentCSV">Download CSV</button></div>
+  </div>
+  <div id="documentResults"></div>
+ </section>
+</section>
+<section class="panel" id="reportHistory" tabindex="-1">
+ <div class="panel-head"><div><h2>Previously Generated Reports</h2><p class="note">Reports are saved in this browser.</p><p class="note" id="reportHistoryStatus" role="status"></p></div></div>
+ <div class="scroll"><table aria-label="Previously generated reports"><thead id="reportHistoryColumns"></thead><tbody id="reportHistoryRows"></tbody></table></div>
+</section>
+<section class="panel" id="savedReportPreview" tabindex="-1" hidden aria-label="Saved report">
+ <div class="panel-head"><div><h2 id="savedReportTitle"></h2><p class="note" id="savedReportCaption"></p></div><button class="btn" type="button" id="closeSavedReport">Close</button></div>
+ <div id="savedReportResults"></div>
+</section>
+</main>
+<script>
+const DAY=86400000;
+const first='2025-01-01',last='2026-12-31';
+const $=id=>document.getElementById(id);
+const iso=d=>new Date(d).toISOString().slice(0,10);
+const date=s=>Date.parse(s+'T00:00:00Z');
+const monthLabel=new Intl.DateTimeFormat('en-US',{month:'short',year:'numeric',timeZone:'UTC'});
+const preciseDate=new Intl.DateTimeFormat('en-US',{month:'short',day:'numeric',year:'numeric',timeZone:'UTC'});
+const usd=new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'});
+const number=new Intl.NumberFormat('en-US',{maximumFractionDigits:1});
+const cash=cents=>usd.format(cents/100);
+const pct=v=>(v*100).toFixed(1)+'%';
+const units=v=>number.format(v);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function dailyData(){
+ const records=[];
+ // Store sample financial amounts in cents so the displayed balances reconcile exactly.
+ let bank=400000,ar=65000,ap=42500,assets=650000;
+ for(let t=date(first),i=0;t<=date(last);t+=DAY,i++){
+   const d=new Date(t),m=(d.getUTCFullYear()-2025)*12+d.getUTCMonth();
+   const weekday=d.getUTCDay(), working=weekday>0&&weekday<6;
+   const trucks=8+Math.floor(m/3), drivers=trucks+2+Math.floor(m/5);
+   const loads=working?Math.round(trucks*(0.82+(i%5)*0.04)):Math.round(trucks*0.29);
+   const revenue=loads*(88+m+2*(i%7));
+   const cost=Math.round(revenue*(0.79+(i%7)*0.009));
+   const received=Math.round(revenue*(0.99+(i%5)*0.006));
+   const outgoing=Math.round(cost*(0.97+(i%7)*0.011));
+   const openingCash=bank;
+   ar+=revenue-received; ap+=cost-outgoing; bank+=received-outgoing;
+   const principal=310000-m*5000;
+   if(d.getUTCDate()===1) assets+=7500;
+   records.push({t,loads,trucks,drivers,revenue,cost,received,outgoing,ar,ap,openingCash,bank,assets,principal});
+ }
+ return records;
+}
+const daily=dailyData();
+const sum=(rows,key)=>rows.reduce((a,r)=>a+r[key],0);
+function summary(rows){
+ const end=rows[rows.length-1];
+ const revenue=sum(rows,'revenue'),cost=sum(rows,'cost'),profit=revenue-cost;
+ const trucks=sum(rows,'trucks')/rows.length;
+ return {...end,openingCash:rows[0].openingCash,revenue,cost,profit,margin:revenue?profit/revenue:0,trucksAverage:trucks,
+         profitPerTruck:trucks?profit/trucks:0,loads:sum(rows,'loads'),
+         received:sum(rows,'received'),outgoing:sum(rows,'outgoing')};
+}
+const pick=(start,end)=>daily.filter(r=>r.t>=start&&r.t<=end);
+function monthly(rows){
+ const buckets=new Map();
+ for(const r of rows){
+   const key=iso(r.t).slice(0,7);
+   if(!buckets.has(key))buckets.set(key,[]);
+   buckets.get(key).push(r);
+ }
+ return [...buckets.values()].map(items=>{
+   const a=items[0].t,b=items[items.length-1].t;
+   const dateLabel=preciseDate.format(a)+' – '+preciseDate.format(b);
+   return [dateLabel,summary(items)];
+ });
+}
+const sampleOwnerOperatorShare=0.11;
+function truckProfitability(rows){
+ const fleet=Array.from({length:Math.max(...rows.map(row=>row.trucks))},(_,index)=>({
+   unit:'T-'+(501+index),
+   share:index%4===0?1:sampleOwnerOperatorShare,
+   gross:0,revenue:0,cost:0
+ }));
+ // Allocate existing sample fleet totals to units so the report reconciles to Executive P&L.
+ for(const day of rows){
+   const active=fleet.slice(0,day.trucks);
+   const weights=active.map((truck,index)=>truck.share*(8+(index+day.loads)%5));
+   const totalWeight=weights.reduce((total,weight)=>total+weight,0);
+   let cumulativeWeight=0, allocatedRevenue=0, allocatedCost=0;
+   active.forEach((truck,index)=>{
+     cumulativeWeight+=weights[index];
+     const revenueThrough=Math.round(day.revenue*cumulativeWeight/totalWeight);
+     const costThrough=Math.round(day.cost*cumulativeWeight/totalWeight);
+     const revenue=revenueThrough-allocatedRevenue;
+     truck.gross+=Math.round(revenue/truck.share);
+     truck.revenue+=revenue;
+     truck.cost+=costThrough-allocatedCost;
+     allocatedRevenue=revenueThrough;
+     allocatedCost=costThrough;
+   });
+ }
+ return fleet;
+}
+function makeReports(rows){
+ const periods=monthly(rows), all=summary(rows), endDate=preciseDate.format(all.t);
+ const by=(fields)=>periods.map(([label,item])=>[label,...fields(item)]);
+ const make=(id,name,headers,body,total,note)=>({id,name,headers,body,total,note});
+ const growth=r=>[cash(r.revenue),units(r.loads),units(r.trucks),units(r.drivers)];
+ const flow=r=>[cash(r.openingCash),cash(r.received),cash(r.outgoing),cash(r.ar),cash(r.ap),cash(r.bank)];
+ const pl=r=>[cash(r.revenue),cash(r.cost),cash(r.profit),pct(r.margin),cash(r.profitPerTruck)];
+ const assetTotal=all.bank+all.ar+all.assets,liabilities=all.ap+all.principal,equity=assetTotal-liabilities;
+ const line=(name,v)=>[name,cash(v)];
+ return [
+  make('growth','Growth',['Period','Paid revenue','Delivered loads','Active trucks','Active drivers'],by(growth),['Total / End date',...growth(all)],'Revenue and loads are period totals. Trucks and drivers are counts at the end of each row’s period.'),
+  {id:'truck-profit',name:'Truck Profitability',rows},
+  make('cash-health','Cash Health',['Period','Opening Cash Balance','Cash received','Cash paid out','Open receivables','Settlements payable','Current Net Balance'],by(flow),['Total / End date',...flow(all)],'Opening cash plus cash received minus cash paid out equals Current Net Balance. The total row shows opening and closing cash for the full date range.'),
+  make('pl','Profit & Loss',['Period','Paid revenue','Expenses','Net profit','Net margin','Avg. Profit per Truck'],by(pl),['Total',...pl(all)],'P&L uses the paid-revenue reporting basis. Average profit per truck is net profit divided by the average daily active truck count.'),
+  make('balance','Balance Sheet',['Account','Balance as of '+endDate],[
+    line('Cash',all.bank),line('Accounts receivable',all.ar),line('Net fleet assets',all.assets),line('Total assets',assetTotal),
+    line('Settlements and other payables',all.ap),line('Fleet financing',all.principal),line('Total liabilities',liabilities),line('Total equity',equity)
+  ],line('Total liabilities & equity',liabilities+equity),'The balance sheet is a snapshot at the selected end date.'),
+  make('financial','Financial Statement Summary',['Measure','Selected period / End-date balance'],[
+    line('Paid carrier revenue',all.revenue),line('Expenses',all.cost),line('Net profit',all.profit),
+    line('Opening cash',all.openingCash),line('Cash received',all.received),line('Cash paid out',all.outgoing),
+    line('Net cash movement',all.received-all.outgoing),line('Period-end assets',assetTotal),
+    line('Period-end liabilities',liabilities),line('Period-end equity',equity)
+  ],line('Period-end cash balance',all.bank),'Summary of earnings, cash movement, and financial position for the selected dates.')
+ ];
+}
+let applied={from:'2026-10-01',to:last},currentReports=[];
+function windowLabel(from=applied.from,to=applied.to){return preciseDate.format(date(from))+' – '+preciseDate.format(date(to))}
+function chart(end){
+ const stop=new Date(end);
+ const start=Date.UTC(stop.getUTCFullYear(),stop.getUTCMonth()-11,1);
+ const rows=pick(start,end), periods=monthly(rows);
+ const max=Math.max(...periods.map(p=>p[1].revenue),1);
+ $('chartPeriod').textContent=monthLabel.format(start)+' – '+monthLabel.format(end);
+ $('chart').setAttribute('aria-label', periods.map(([,r])=>monthLabel.format(r.t)+' revenue '+cash(r.revenue)+', net profit '+cash(r.profit)).join('; '));
+ $('chart').innerHTML=periods.map(([,r])=>{
+   const label=monthLabel.format(r.t);
+   const title=label+' · Revenue '+cash(r.revenue)+' · Profit '+cash(r.profit);
+   return '<div class="month" title="'+esc(title)+'"><div class="bars"><span style="height:'+100*r.revenue/max+'%"></span><span style="height:'+100*r.profit/max+'%"></span></div><span>'+esc(label.split(' ')[0])+'</span></div>';
+ }).join('');
+}
+const reportCompany={logo:'SF',name:'Sample Freight LLC',address:'100 Example Way, Chicago, IL 60607',usdot:'0000000 (sample)'};
+function companyHeader(){
+ const {logo,name,address,usdot}=reportCompany;
+ return '<div class="report-company"><span class="company-logo" aria-hidden="true">'+esc(logo)+'</span>'
+   +'<div><p class="company-name">'+esc(name)+'</p><p class="company-details">'
+   +esc(address)+' · USDOT '+esc(usdot)+'</p></div></div>';
+}
+function companyCSVRows(){
+ const {logo,name,address,usdot}=reportCompany;
+ return [['Company',name],['Address',address],['USDOT number',usdot],['Logo mark',logo]];
+}
+function pdfCompanyHeader(line,top){
+ const {logo,name,address,usdot}=reportCompany;
+ const badge='q 0.03 0.42 0.38 rg 36 '+(top-39)+' 39 39 re f 1 1 1 rg\n'
+   +line(47,top-25,logo,15,true)+'Q\n';
+ return badge+line(86,top-11,name,14,true)+line(86,top-25,address,9)+line(86,top-38,'USDOT '+usdot,9);
+}
+const truckFilters={unit:'',from:'',to:''};
+function truckReportView(report){
+ const {unit}=truckFilters;
+ const from=truckFilters.from||applied.from,to=truckFilters.to||applied.to;
+ const rows=report.rows.filter(row=>row.t>=date(from)&&row.t<=date(to));
+ const periodRange=from===to?from:from+' to '+to;
+ const allTrucks=truckProfitability(rows);
+ const fleet=unit?allTrucks.filter(truck=>truck.unit===unit):allTrucks;
+ const amounts=(gross,revenue,cost,share)=>[cash(gross),pct(share),cash(revenue),cash(cost),cash(revenue-cost)];
+ const gross=sum(fleet,'gross'),revenue=sum(fleet,'revenue'),cost=sum(fleet,'cost');
+ return {...report,from,to,
+   headers:['Truck','Period','Ownership','Gross load revenue','Company share %',
+     'Company revenue before expenses','Company expenses','Net profit after expenses'],
+   body:fleet.map(truck=>[truck.unit,periodRange,truck.share===1?'Company-owned':'Owner-operator',
+     ...amounts(truck.gross,truck.revenue,truck.cost,truck.share)]),
+   total:[unit?'Truck total':'Fleet total',periodRange,'',...amounts(gross,revenue,cost,gross?revenue/gross:0)],
+   selectedScope:unit||'All trucks',
+   note:'Company revenue is the carrier share before expenses. Net profit deducts company-paid and allocated expenses.',
+   pdfWidths:[70,130,86,83,71,99,83,98],pdfFontSize:8.5
+ };
+}
+function truckFilterControls(report){
+ const fleetCount=Math.max(...report.rows.map(row=>row.trucks));
+ const units=Array.from({length:fleetCount},(_,index)=>'T-'+(501+index));
+ const unitOptions=units.map(unit=>'<option'+(unit===truckFilters.unit?' selected':'')+'>'+esc(unit)+'</option>').join('');
+ const dateInput=(id,label,value)=>'<label class="field">'+label+'<input type="date" id="'+id
+   +'" min="'+applied.from+'" max="'+applied.to+'" value="'+value+'" required></label>';
+ return '<div class="filters truck-filters">'+dateInput('truckDateFrom','Period From',truckFilters.from||applied.from)
+   +dateInput('truckDateTo','Period To',truckFilters.to||applied.to)
+   +'<label class="field">Truck<select id="truckUnit"><option value="">All trucks</option>'+unitOptions
+   +'</select></label></div><p id="truckDateMessage" class="note table-note" role="status" hidden></p>';
+}
+function reportResults(report){
+ const row=(values,tag)=>'<tr>'+values.map(v=>'<'+tag+(tag==='th'?' scope="col"':'')+'>'+esc(v)+'</'+tag+'>').join('')+'</tr>';
+ const footer='<tr><th scope="row">'+esc(report.total[0])+'</th>'+report.total.slice(1).map(v=>'<td>'+esc(v)+'</td>').join('')+'</tr>';
+ return '<div class="scroll"><table aria-label="'+esc(report.name)+'"><thead>'+row(report.headers,'th')+'</thead><tbody>'
+   +(report.body.length?report.body.map(v=>row(v,'td')).join(''):'<tr><td colspan="'+report.headers.length+'">'+esc(report.emptyMessage||'No activity for this truck in the selected period.')+'</td></tr>')+'</tbody><tfoot>'+footer+'</tfoot></table></div><p class="table-note">'+esc(report.note)+'</p>';
+}
+function table(report){
+ const truckReport=report.id==='truck-profit';
+ const view=truckReport?truckReportView(report):report;
+ return '<section class="panel report" id="'+report.id+'">'+companyHeader()+'<div class="panel-head"><div><h2>'+report.name+'</h2><p class="note"'+(truckReport?' id="truckPeriodCaption"':'')+'>'+esc(windowLabel(view.from,view.to))
+   +'</p></div><div class="actions"><button class="btn" data-format="save" data-report="'+report.id+'">Save Report</button><button class="btn" data-format="pdf" data-report="'+report.id+'">Download PDF</button><button class="btn" data-format="csv" data-report="'+report.id+'">Download CSV</button></div></div>'
+   +(truckReport?truckFilterControls(report)+'<div id="truckReportResults" aria-live="polite">'+reportResults(view)+'</div>':reportResults(report))+'</section>';
+}
+function render(){
+ const rows=pick(date(applied.from),date(applied.to)), all=summary(rows);
+ currentReports=makeReports(rows);
+ const fleetCount=Math.max(...rows.map(row=>row.trucks));
+ if(truckFilters.unit&&Number(truckFilters.unit.slice(2))-501>=fleetCount)truckFilters.unit='';
+ if(truckFilters.from&&(truckFilters.from<applied.from||truckFilters.to>applied.to)){
+   truckFilters.from='';
+   truckFilters.to='';
+ }
+ $('period').textContent=windowLabel()+' · grouped by month';
+ const metrics=[['Paid carrier revenue',cash(all.revenue),'pl','View P&L'],['Net profit',cash(all.profit),'pl','View P&L'],['Open receivables',cash(all.ar),'cash-health','View Cash Health'],['Cash balance',cash(all.bank),'balance','View Balance Sheet']];
+ $('metrics').innerHTML=metrics.map(([label,value,id,link])=>'<div class="metric"><p class="metric-label">'+label+'</p><strong>'+value+'</strong><a href="#'+id+'" data-executive-report="'+id+'">'+link+'</a></div>').join('');
+ chart(date(applied.to));
+ const selector=$('executiveType');
+ const selected=selector.value;
+ selector.innerHTML='<option value="">All reports</option>'+currentReports.map(report=>'<option value="'+report.id+'">'+esc(report.name)+'</option>').join('');
+ selector.value=currentReports.some(report=>report.id===selected)?selected:'';
+ renderExecutiveReports();
+}
+function renderExecutiveReports(){
+ const selected=$('executiveType').value;
+ const reports=selected?currentReports.filter(report=>report.id===selected):currentReports;
+ $('executiveTrend').hidden=Boolean(selected);
+ $('jump').hidden=Boolean(selected);
+ $('jump').innerHTML=selected?'':reports.map(report=>'<a href="#'+report.id+'">'+esc(report.name)+'</a>').join('');
+ $('reports').innerHTML=reports.map(table).join('');
+}
+function fileRows(report){
+ return [report.headers,...report.body,report.total];
+}
+function encodeCSV(report){
+ const lines=[['SAWA-TMS',report.name],...companyCSVRows(),['From',report.from??applied.from],['To',report.to??applied.to],...(report.source?[['TMS source',report.source]]:[]),...(report.selectedScope?[['Selection',report.selectedScope]]:[]),[],...fileRows(report),[],['Notes',report.note]];
+ return '\ufeff'+lines.map(row=>row.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\r\n');
+}
+function pdf(report){
+ if(report.id==='ifta-mileage-fuel'){
+   return auditPDF({...report,asOf:report.to,dateLabel:'Through',period:windowLabel(report.from,report.to)});
+ }
+ if(report.id.startsWith('document-')){
+   return auditPDF({...report,asOf:report.asOf||auditDates.asOf,dateLabel:'Sample date',
+     note:'TMS source: '+report.source+'. '+report.note});
+ }
+ if(report.id.startsWith('financial-')){
+   return auditPDF({...report,asOf:report.to,dateLabel:'Through',
+     period:windowLabel(report.from,report.to),selectedScope:'By '+report.dateLabel.toLowerCase()+' | '+report.selectedScope});
+ }
+ if((report.id==='cash-health'&&report.headers.length>=6)||(report.id==='pl'&&report.headers.length===6)){
+   const from=report.from??applied.from,to=report.to??applied.to;
+   return auditPDF({...report,asOf:to,dateLabel:'Through',period:windowLabel(from,to),
+     pdfWidths:report.headers.length===7?[157,99,86,84,86,102,106]:[177,100,100,109,114,120]});
+ }
+ if(report.id==='truck-profit'){
+   return auditPDF({...report,asOf:report.to,dateLabel:'Through',period:windowLabel(report.from,report.to)});
+ }
+ const clean=s=>String(s).replace(/[–—]/g,'-').replace(/’/g,"'").replace(/[^\x20-\x7e]/g,' ').replace(/[\\()]/g,'\\$&');
+ const line=(x,y,t,size=9,bold=false)=>'BT /'+(bold?'F2':'F1')+' '+size+' Tf 1 0 0 1 '+x+' '+y+' Tm ('+clean(t)+') Tj ET\n';
+ const rows=fileRows(report), width=382/(rows[0].length-1);
+ let stream=pdfCompanyHeader(line,756)+line(36,692,report.name,20,true)+line(36,673,windowLabel(report.from,report.to)+' | Sample carrier data',10);
+ rows.forEach((r,i)=>{
+   const y=646-22*i;
+   if(i===0||i===rows.length-1)stream+='0.91 0.96 0.95 rg 34 '+(y-7)+' 544 19 re f 0.09 0.18 0.24 rg\n';
+   r.forEach((v,j)=>{stream+=line((j===0?38:196+(j-1)*width),y,v,rows[0].length>3?8:9,i===0||i===rows.length-1)});
+ });
+ const wrapped=report.note.match(/.{1,104}(?:\s|$)|\S+/g)||[];
+ const bottom=626-22*rows.length;
+ wrapped.forEach((t,i)=>{stream+=line(36,bottom-13*i,t.trim(),9)});
+ return reportPDF([stream],'0 0 612 792');
+}
+function reportPDF(streams,mediaBox){
+ const kids=streams.map((_,index)=>(5+2*index)+' 0 R').join(' ');
+ const parts=['<< /Type /Catalog /Pages 2 0 R >>',
+  '<< /Type /Pages /Kids ['+kids+'] /Count '+streams.length+' >>',
+  '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>',
+  '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>'];
+ streams.forEach((stream,index)=>{
+   const contentId=6+2*index;
+   parts.push('<< /Type /Page /Parent 2 0 R /MediaBox ['+mediaBox+'] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents '+contentId+' 0 R >>',
+     '<< /Length '+stream.length+' >>\nstream\n'+stream+'endstream');
+ });
+ let doc='%PDF-1.4\n', offsets=[0];
+ parts.forEach((obj,i)=>{offsets.push(doc.length);doc+=(i+1)+' 0 obj\n'+obj+'\nendobj\n'});
+ const xref=doc.length;
+ doc+='xref\n0 '+offsets.length+'\n0000000000 65535 f \n'+offsets.slice(1).map(x=>String(x).padStart(10,'0')+' 00000 n \n').join('')+'trailer\n<< /Size '+offsets.length+' /Root 1 0 R >>\nstartxref\n'+xref+'\n%%EOF\n';
+ return doc;
+}
+const auditReports=[
+ {id:'drivers',scopes:[['Driver', row=>[row[1],row[2],row[0]].filter(Boolean).join(' ')]],name:'Driver List',window:'year',pdfWidths:[66,64,62,70,80,56,65,62,62,66,67],pdfFontSize:8.5,
+  note:'Current drivers and drivers used in the preceding 12 months. Employment status and exit date are shown as of the end of the report period.',
+  headers:['Last Name','First Name','Middle Name','Date of Birth','Driver License Number','DL Issuing State','Date of Hire','Still Employed? (Y/N)','Exit Date','Intrastate or Interstate','150 Air-Mile Exemption Claimed (Y/N)'],
+  records:[
+   ['2024-05-13',['Morgan','Alex','James','1985-04-19','DEMO-MN-101','MN','2024-05-13','Interstate','N']],
+   ['2026-02-09',['Ellis','Jordan','Lee','1992-08-12','DEMO-WI-102','WI','2026-02-09','Intrastate','Y']],
+   ['2025-09-15',['Reed','Taylor','','1988-11-03','DEMO-IA-103','IA','2025-09-15','Interstate','N'],'2026-07-17']
+  ]},
+ {id:'equipment',scopes:[['Unit', row=>row[0]]],name:'Equipment List',window:'snapshot',pdfWidths:[63,64,112,45,65,66,78,72,92,63],pdfFontSize:9,
+  note:'Current fleet equipment. Pulls a Trailer applies to trucks. Trailer rows show N/A for that field.',
+  headers:['Company Unit','Truck or Trailer','Make / Model','Year','GVWR (lb)','Plate #','Pulls a Trailer? (Y/N)','Owned or Leased','VIN','Status'],
+  records:[
+   ['2025-04-03',['T-501','Truck','Freightliner Cascadia','2022','52,000','DEMO-501','Y','Owned','DEMO-VIN-501','Active']],
+   ['2026-05-16',['TR-204','Trailer','Utility 3000R','2021','68,000','DEMO-204','N/A','Leased','DEMO-VIN-204','Active']],
+   ['2026-08-03',['T-502','Truck','Freightliner M2 106','2023','26,000','DEMO-502','N','Owned','DEMO-VIN-502','Active']]
+  ]},
+ {id:'accidents',scopes:[['Driver', row=>row[2].split(' / ')[0]], ['Unit', row=>row[2].split(' / ')[1]]],name:'Accident Registry',pdfWidths:[85,103,127,65,55,83,202],window:'year',note:'Accidents from the preceding 12 months, with references to accident files and reports. If applicable.',
+  headers:['Accident date','Location','Driver / unit','Fatalities','Injuries','Hazmat release','Accident file / report'],
+  records:[
+   ['2026-06-12',['2026-06-12','Des Moines, IA','Alex Morgan / T-501','0','1','No','AR-026.pdf; police report PR-026.pdf']],
+   ['2026-09-04',['2026-09-04','Madison, WI','Jordan Ellis / T-501','0','0','No','AR-031.pdf; incident photos']]
+  ]},
+ {id:'drug-tests',scopes:[['Driver', row=>row[3]]],name:'Drug Tests',pdfWidths:[77,76,99,102,125,65,176],window:'calendar',
+  note:'For operations subject to CDL testing rules. Select All records for the current and prior calendar-year summaries, entry agreement, quarterly summary, and driver test results.',
+  headers:['Date','Year / quarter','Record type','Driver','Test type','Result','Evidence file'],
+  records:[
+   ['2025-11-14',['2025-11-14','2025 Q4','Random','Alex Morgan','Alcohol','0.00','Test-2025-019.pdf']],
+   ['2025-12-31',['2025-12-31','2025','Annual summary','','','','Annual-summary-2025.pdf']],
+   ['2026-01-05',['2026-01-05','2026','Entry agreement','','','','Consortium-agreement.pdf']],
+   ['2026-02-05',['2026-02-05','2026 Q1','Pre-employment','Jordan Ellis','Controlled substances','Negative','Test-2026-004.pdf']],
+   ['2026-06-12',['2026-06-12','2026 Q2','Post-accident','Alex Morgan','Controlled substances','Negative','Test-2026-025-Drug.pdf']],
+   ['2026-06-12',['2026-06-12','2026 Q2','Post-accident','Alex Morgan','Alcohol','0.00','Test-2026-025-Alcohol.pdf']],
+   ['2026-08-07',['2026-08-07','2026 Q3','Random','Jordan Ellis','Controlled substances','Negative','Test-2026-031.pdf']],
+   ['2026-09-30',['2026-09-30','2026 Q3','Quarterly summary','','','','Quarterly-2026-Q3.pdf']],
+   ['2026-12-18',['2026-12-18','2026 YTD','Annual summary','','','','Annual-summary-2026-YTD.pdf']]
+  ]},
+ {id:'maintenance',scopes:[['Unit', row=>row[1]]],name:'Vehicle Maintenance',window:'year',note:'Work performed on vehicles operated in the preceding 12 months, including units that have since left the fleet.',
+  headers:['Service date','Company unit','Odometer (mi)','Work performed','Provider','Work order / evidence'],
+  records:[
+   ['2026-08-14',['2026-08-14','T-501','374,820','Oil and filters replaced; brakes checked','Sample Fleet Shop','WO-246.pdf']],
+   ['2026-10-02',['2026-10-02','TR-204','','Repaired ABS wiring and replaced left marker lamp','Sample Trailer Service','WO-319.pdf']]
+  ]},
+ {id:'annual-inspection',scopes:[['Unit', row=>row[0]]],name:'Annual Inspection',window:'snapshot',note:'Annual inspection paperwork for each unit in the current fleet. With a custom start date, this shows inspection dates in the selected range.',
+  headers:['Company unit','Inspection date','Next due date','Inspector / shop','Result','Inspection paperwork'],
+  records:[
+   ['2026-08-14',['T-501','2026-08-14','2027-08-14','Sample Fleet Shop','Passed','Annual-T501-2026.pdf']],
+   ['2026-10-02',['TR-204','2026-10-02','2027-10-02','Sample Trailer Service','Passed','Annual-TR204-2026.pdf']]
+  ]},
+ {id:'daily-inspection',scopes:[['Driver', row=>row[2]], ['Unit', row=>row[1]]],name:'Daily Vehicle Inspections',window:'through',note:'Daily vehicle inspection reports by power unit, where applicable.',
+  headers:['Report date','Power unit','Driver','Inspection','Defects / corrective action','DVIR file'],
+  records:[
+   ['2026-12-21',['2026-12-21','T-501','Alex Morgan','Post-trip','Left marker lamp replaced','DVIR-T501-1221.pdf']],
+   ['2026-12-22',['2026-12-22','T-501','Jordan Ellis','Post-trip','No defects reported','DVIR-T501-1222.pdf']]
+  ]},
+ {id:'dq-files',scopes:[['Driver', row=>row[0]]],name:'DQ Files',pdfWidths:[96,198,82,88,70,186],window:'snapshot',
+  note:'Up to nine document entries per driver. Expiration dates are shown for the driver license and medical card.',
+  headers:['Driver','Document type','Document date','Expiration date','Status','File / follow-up'],
+  records:[
+   ['2026-02-02',['Jordan Ellis','Driver application','2026-02-02','','On file','DQ-102-Application.pdf']],
+   ['2026-02-02',['Jordan Ellis','Driver license','2026-02-02','2029-08-12','On file','DQ-102-License.pdf']],
+   ['2026-02-03',['Jordan Ellis','Medical card','2026-02-03','2028-02-03','On file','DQ-102-Medical.pdf']],
+   ['2026-02-04',['Jordan Ellis','Driver record check (MVR)','2026-02-04','','On file','DQ-102-MVR.pdf']],
+   ['2026-02-05',['Jordan Ellis','Inquiry into Driving Record (Preceding 3 Years) or Good Faith Effort Document','2026-02-05','','On file','DQ-102-Good-Faith.pdf']],
+   ['2026-02-06',['Jordan Ellis','Previous employer inquiry','2026-02-06','','On file','DQ-102-Employer.pdf']],
+   ['2026-02-06',['Jordan Ellis','Road test or equivalent','2026-02-06','','On file','DQ-102-Road-Test.pdf']],
+   ['2026-02-08',['Jordan Ellis','Preceding 7 Days Time on Duty (maintain for 6 months)','2026-02-08','','On file','DQ-102-Prior-7-Days.pdf']],
+   ['2026-02-10',['Jordan Ellis','Previous employer response','2026-02-10','','On file','DQ-102-Employer-Response.pdf']]
+  ]}
+];
+let auditDates={asOf:'2026-12-25',from:'',to:''};
+let currentAudit;
+function auditResults(report, {asOf,from,to}){
+ const end=to||asOf;
+ const dateParts=end.split('-').map(Number);
+ const anniversaryYear=dateParts[0]-1;
+ const anniversaryDay=Math.min(dateParts[2],new Date(Date.UTC(anniversaryYear,dateParts[1],0)).getUTCDate());
+ const defaults={
+   year:iso(Date.UTC(anniversaryYear,dateParts[1]-1,anniversaryDay)+DAY),
+   calendar: String(Number(asOf.slice(0,4))-1)+'-01-01'
+ };
+ const start=from||defaults[report.window]||'';
+ const useActiveDate=!start&&(report.id==='equipment'||report.id==='drivers');
+ const body=report.records.filter(([recordDate,,endDate])=>{
+   if(recordDate>end)return false;
+   if(useActiveDate)return !endDate||endDate>=end;
+   if(report.id==='drivers'||report.id==='equipment'){
+     return !start||!endDate||endDate>=start;
+   }
+   return !start||recordDate>=start;
+ }).map(([,values,exitDate])=>{
+   if(report.id!=='drivers')return values;
+   const [last,first,middle,birth,license,state,hire,operation,exemption]=values;
+   const exited=Boolean(exitDate&&exitDate<=end);
+   return [last,first,middle,birth,license,state,hire,exited?'N':'Y',exited?exitDate:'',operation,exemption];
+ });
+ const period=start?preciseDate.format(date(start))+' to '+preciseDate.format(date(end)):
+   (report.window==='snapshot'?'As of ':'Through ')+preciseDate.format(date(end));
+ return {...report,body,period,asOf};
+}
+function renderAudit(){
+ const report=auditReports.find(option=>option.id===$('auditReport').value);
+ const scopeSelect=$('auditScope');
+ if(currentAudit?.id!==report.id){
+   $('auditScopeLabel').textContent=report.scopes.length===1?report.scopes[0][0]:'Driver or unit';
+   scopeSelect.innerHTML='<option value="">All records</option>'+report.scopes.map(([kind,getValue])=>{
+     const values=[...new Set(report.records.map(([,row])=>getValue(row)).filter(Boolean))].sort((a,b)=>a.localeCompare(b));
+     const options=values.map(value=>'<option value="'+esc(kind+': '+value)+'">'+esc(value)+'</option>').join('');
+     return '<optgroup label="'+kind+'">'+options+'</optgroup>';
+   }).join('');
+   scopeSelect.value='';
+ }
+ const selectedScope=scopeSelect.value;
+ const matches=row=>report.scopes.some(([kind,getValue])=>kind+': '+getValue(row)===selectedScope);
+ const matchingRecords=selectedScope?report.records.filter(([,row])=>matches(row)):report.records;
+ currentAudit={...auditResults({...report,records:matchingRecords},auditDates),selectedScope};
+ const {name,period,asOf,note,headers,body}=currentAudit;
+ $('auditTitle').textContent=name;
+ $('auditPeriod').textContent='Audit date '+preciseDate.format(date(asOf))+' · '+period+' · '+(selectedScope||'All records');
+ $('auditNote').textContent=note;
+ $('auditTable').setAttribute('aria-label',name);
+ $('auditTable').classList.toggle('driver-list',currentAudit.id==='drivers');
+ $('auditTable').classList.toggle('equipment-list',currentAudit.id==='equipment');
+ $('auditColumns').innerHTML='<tr>'+headers.map(value=>'<th scope="col">'+esc(value)+'</th>').join('')+'</tr>';
+ $('auditRows').innerHTML=body.length?body.map(values=>'<tr>'+values.map(value=>'<td>'+esc(value||'—')+'</td>').join('')+'</tr>').join(''):
+   '<tr><td colspan="'+headers.length+'">No sample records match the selected filters.</td></tr>';
+ $('auditTotal').innerHTML='<tr><th scope="row" colspan="'+headers.length+'">Total records · '+body.length+'</th></tr>';
+}
+function auditCSV(report){
+ const lines=[['SAWA-TMS',report.name],...companyCSVRows(),['Data','Sample data'],[report.dateLabel||'Audit date',report.asOf],['Report period',report.period],['Selection',report.selectedScope||'All records'],[],
+   report.headers,...report.body,[],['Total records',report.body.length],['Notes',report.note]];
+ return '\ufeff'+lines.map(row=>row.map(value=>'"'+String(value).replace(/"/g,'""')+'"').join(',')).join('\r\n');
+}
+function auditPDF(report){
+ const clean=value=>String(value).replace(/[–—]/g,'-').replace(/[^\x20-\x7e]/g,' ').replace(/[\\()]/g,'\\$&');
+ const line=(x,y,t,size=10,bold=false)=>'BT /'+(bold?'F2':'F1')+' '+size+' Tf 1 0 0 1 '+x+' '+y+' Tm ('+clean(t)+') Tj ET\n';
+ // A conservative width bound allows wrapping without relying on a browser font.
+ const wrap=(value,maxLength)=>String(value||'-').match(new RegExp('.{1,'+maxLength+'}(?:\\s|$)|[^\\s]{1,'+maxLength+'}','g')).map(word=>word.trim()).filter(Boolean);
+ const fontSize=report.pdfFontSize||10;
+ const widths=report.pdfWidths||report.headers.map(()=>720/report.headers.length);
+ const positions=widths.map((_,i)=>42+widths.slice(0,i).reduce((sum,width)=>sum+width,0));
+ const title=pdfCompanyHeader(line,576)+line(36,509,report.name,21,true)
+   +line(36,490,(report.dateLabel||'Audit date')+' '+report.asOf+' | '+report.period+' | Sample data',10)
+   +line(36,476,report.selectedScope||'All records',9)
+   +wrap(report.note,110).map((text,i)=>line(36,461-i*12,text,9)).join('');
+ let y=426,stream=title;
+ const pages=[];
+ const tableRow=(row,highlight=false)=>{
+   const cells=row.map((value,column)=>wrap(value,Math.floor((widths[column]-12)/(fontSize*0.58))));
+   const height=Math.max(...cells.map(cell=>cell.length))*13+12;
+   if(y-height<45){
+     pages.push(stream);
+     stream=title;
+     y=426;
+     tableRow(report.headers,true);
+   }
+   if(highlight)stream+='0.91 0.96 0.95 rg 36 '+(y-height+12)+' 720 '+height+' re f 0.09 0.18 0.24 rg\n';
+   cells.forEach((cell,column)=>cell.forEach((text,i)=>{
+     stream+=line(positions[column],y-i*13,text,fontSize,highlight);
+   }));
+   stream+='0.84 0.89 0.90 RG 36 '+(y-height+12)+' m 756 '+(y-height+12)+' l S\n';
+   y-=height;
+ };
+ tableRow(report.headers,true);
+ report.body.forEach(row=>tableRow(row));
+ if(!report.body.length){
+   stream+=line(42,y,'No sample records match the selected filters.');
+   if(report.total)y-=24;
+ }
+ if(report.total)tableRow(report.total,true);
+ else stream+=line(42,y-26,'Total records: '+report.body.length,10,true);
+ return reportPDF([...pages,stream],'0 0 792 612');
+}
+function downloadSafetyReport(report,format){
+ const data=format==='pdf'?auditPDF(report):auditCSV(report);
+ const url=URL.createObjectURL(new Blob([data],{type:format==='pdf'?'application/pdf':'text/csv;charset=utf-8'}));
+ const link=document.createElement('a');
+ link.href=url;link.download='SAWA-TMS_'+(report.id==='alerts'?'Compliance_Alerts':'Audit_'+report.id)+'_'+report.asOf+'.'+format;link.click();
+ setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+const alertHeaders=['Alert','Category','Applies to','Due date','Status'];
+const alertSchedule=[
+ ['File KYU return','Company','Kentucky KYU','2027-01-31'],
+ ['File IFTA return','Company','Q4 fuel tax','2027-01-31'],
+ ['Renew IFTA license / decals','Company','Fleet credentials','2026-12-31'],
+ ['Review KYU license','Company','Kentucky KYU','2027-01-15'],
+ ['Renew insurance coverage','Company','Auto liability policy','2027-01-08'],
+ ['File UCR registration','Company','2027 registration','2026-12-31'],
+ ['Renew IRP registration','Company','Apportioned plates','2027-02-28'],
+ ['Review USDOT biennial update','Company','MCS-150 filing','2027-02-15'],
+ ['File Form 2290','Company','Heavy vehicle use tax','2027-02-01'],
+ ['Renew CDL','Driver','Jordan Ellis','2029-08-12'],
+ ['Renew medical card','Driver','Alex Morgan','2026-12-20'],
+ ['Renew medical card','Driver','Jordan Ellis','2028-02-03'],
+ ['Annual driving record review','Driver','Alex Morgan','2027-01-10'],
+ ['Complete annual inspection','Equipment','T-501','2027-08-14'],
+ ['Complete annual inspection','Equipment','TR-204','2027-10-02'],
+ ['Renew vehicle registration','Equipment','T-502','2026-12-25'],
+ ['Scheduled preventive maintenance','Equipment','T-501','2027-01-03']
+];
+const alertNote='Sample deadlines. In production, use dates recorded for the company, drivers, and equipment.';
+let currentAlerts;
+function alertStatus(due,asOf){
+ const days=Math.round((date(due)-date(asOf))/DAY);
+ if(days<0)return 'Overdue';
+ if(days===0)return 'Due today';
+ if(days<=7)return 'Due in 1–7 days';
+ if(days<=30)return 'Due in 8–30 days';
+ return 'Upcoming';
+}
+function renderAlerts(){
+ const asOf=$('alertAsOf').value;
+ if(!asOf){
+   $('alertAsOf').value=currentAlerts.asOf;
+   return;
+ }
+ const category=$('alertCategory').value;
+ const status=$('alertStatus').value;
+ const body=alertSchedule.map(row=>[...row,alertStatus(row[3],asOf)])
+   .filter(row=>(!category||row[1]===category)&&(!status||row[4]===status))
+   .sort((a,b)=>a[3].localeCompare(b[3])||a[0].localeCompare(b[0]));
+ const scope=(category||'All categories')+' | '+(status||'All statuses');
+ currentAlerts={id:'alerts',name:'Compliance Alerts',dateLabel:'As of',asOf,period:'Deadlines',
+   selectedScope:scope,headers:alertHeaders,body,note:alertNote,pdfWidths:[235,102,150,82,151]};
+ $('alertPeriod').textContent=preciseDate.format(date(asOf))+' · '+scope;
+ $('alertRows').innerHTML=body.length?body.map(row=>'<tr>'+row.slice(0,4).map(value=>'<td>'+esc(value)+'</td>').join('')
+   +'<td><span class="alert-status" data-status="'+esc(row[4])+'">'+esc(row[4])+'</span></td></tr>').join(''):
+   '<tr><td colspan="5">No sample alerts match the selected filters.</td></tr>';
+ $('alertTotal').innerHTML='<tr><th scope="row" colspan="5">Total alerts · '+body.length+'</th></tr>';
+}
+function showSafetySection(alerts){
+ $('auditView').hidden=alerts;
+ $('alertsView').hidden=!alerts;
+ $('showReadiness').setAttribute('aria-pressed',String(!alerts));
+ $('showAlerts').setAttribute('aria-pressed',String(alerts));
+}
+const financialReports=[
+ {id:'financial-payouts',name:'Payouts',party:'Payee',dateLabel:'Payment date',
+  headers:['Payment date','Payment ref.','Payee','Payee type','Statement','Method','Amount paid'],
+  money:[6],pdfWidths:[80,88,132,104,94,84,138],
+  note:'Payments recorded as sent. The total is the amount paid out within the selected dates.',
+  rows:[
+    ['2026-12-11','PAY-610','Alex Morgan','Driver','ST-308','ACH',172550],
+    ['2026-12-11','PAY-611','Riverbend Trucking','Contractor','ST-309','ACH',321000],
+    ['2026-12-18','PAY-612','Morgan Lee','Dispatcher','ST-310','ACH',48575]
+  ]},
+ {id:'financial-pay-ins',name:'Pay-ins',party:'Payer',dateLabel:'Received date',
+  headers:['Received date','Payment ref.','Payer','Invoice','Method','Amount received'],
+  money:[5],pdfWidths:[108,106,165,96,96,149],
+  note:'Payments recorded as received. Factoring receipts reflect the amount deposited after fees.',
+  rows:[
+    ['2026-12-09','DEP-220','Summit Factoring','INV-1204','ACH',294000],
+    ['2026-12-14','DEP-221','Northline Brokerage','INV-1205','ACH',180000],
+    ['2026-12-18','DEP-222','Northline Brokerage','INV-1207','ACH',245000]
+  ]},
+ {id:'financial-invoices',name:'Invoices',party:'Bill to',dateLabel:'Invoice date',
+  headers:['Invoice date','Invoice','Bill to','Due date','Status','Invoice amount','Open balance','Payment difference','Reason'],
+  money:[5,6],pdfWidths:[70,72,105,70,72,76,74,74,107],pdfFontSize:8.5,
+  note:'The date filter uses the invoice date. Payment difference and reason come from the latest linked adjustment.',
+  rows:[
+    ['2026-12-07','INV-1204','Lakeview Logistics','2027-01-06','Factored',300000,0],
+    ['2026-12-08','INV-1205','Northline Brokerage','2027-01-07','Partial payment',240000,60000],
+    ['2026-12-10','INV-1207','Northline Brokerage','2027-01-09','Paid',240000,0],
+    ['2026-12-15','INV-1208','Lakeview Logistics','2027-01-14','Sent',279000,279000],
+   ['2026-12-21','INV-1210','Lakeview Logistics','2027-01-20','Submitted to factor',315000,315000]
+  ]},
+ {id:'financial-statements',name:'Statements',party:'Payee',dateLabel:'Statement date',
+  headers:['Statement date','Statement','Payee','Pay period','Type','Status','Net payable'],
+  money:[6],pdfWidths:[88,80,132,145,84,81,110],
+  note:'The date filter uses the statement date. Net payable includes the statement’s credits and deductions.',
+  rows:[
+    ['2026-12-09','ST-308','Alex Morgan','2026-11-30 to 2026-12-06','Driver','Paid',172550],
+    ['2026-12-09','ST-309','Riverbend Trucking','2026-11-30 to 2026-12-06','Contractor','Paid',321000],
+    ['2026-12-16','ST-310','Morgan Lee','2026-12-07 to 2026-12-13','Dispatcher','Paid',48575],
+    ['2026-12-23','ST-315','Jordan Ellis','2026-12-14 to 2026-12-20','Driver','Verified',208500]
+  ]},
+ {id:'financial-factoring',name:'Factoring',party:'Factoring company',dateLabel:'Submission date',
+  headers:['Submitted date','Invoice','Factoring company','Status','Invoice amount','Fees','Net funded'],
+  money:[4,5,6],pdfWidths:[90,78,145,82,115,94,116],
+  note:'The date filter uses the submission date. Fees and net funded appear once funding is recorded.',
+  rows:[
+    ['2026-12-08','INV-1204','Summit Factoring','Funded',300000,6000,294000],
+    ['2026-12-21','INV-1210','Summit Factoring','Submitted',315000,null,null]
+  ]},
+ {id:'financial-adjustments',name:'Payment Adjustments',party:'Payer',dateLabel:'Recorded date',
+  headers:['Recorded date','Invoice','Payer','Adjustment','Reason','Status','Difference'],
+  money:[6],pdfWidths:[88,80,133,104,127,89,99],
+  note:'Short payments reduce the signed total. Overpayments increase it. Applied indicates that the adjustment was included on a statement.',
+  rows:[
+    ['2026-12-14','INV-1205','Northline Brokerage','Short paid (SP)','Broker disputed detention','Not Applied',-60000],
+    ['2026-12-18','INV-1207','Northline Brokerage','Overpaid (OP)','Duplicate accessorial','Applied',5000]
+  ]}
+];
+const invoiceAdjustments=new Map(financialReports.find(report=>report.id==='financial-adjustments').rows
+ .slice().sort((a,b)=>a[0].localeCompare(b[0])).map(row=>[row[1],{reason:row[4],difference:row[6]}]));
+const financialMoney=new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'});
+let financialDates={from:'2026-12-01',to:'2026-12-25'};
+let currentFinancial;
+function renderFinancial(){
+ const report=financialReports.find(item=>item.id===$('financialReport').value);
+ const scope=$('financialScope');
+ if(currentFinancial?.id!==report.id){
+   const parties=[...new Set(report.rows.map(row=>row[2]))].sort();
+   $('financialScopeLabel').textContent=report.party;
+   scope.innerHTML='<option value="">All</option>'+parties.map(party=>'<option value="'+esc(party)+'">'+esc(party)+'</option>').join('');
+   scope.value='';
+ }
+ const {from,to}=financialDates;
+ const rows=report.rows.filter(row=>row[0]>=from&&row[0]<=to&&(!scope.value||row[2]===scope.value));
+ const total=report.headers.map((_,index)=>report.money.includes(index)
+   ?financialMoney.format(rows.reduce((amount,row)=>amount+(row[index]??0),0)/100):'');
+ total[0]='Total';
+ currentFinancial={...report,from,to,total,
+   selectedScope:scope.value?report.party+': '+scope.value:'All',
+   body:rows.map(row=>{
+     const values=row.map((value,index)=>report.money.includes(index)
+       ?(value===null?'—':financialMoney.format(value/100)):value);
+     if(report.id!=='financial-invoices')return values;
+     const adjustment=invoiceAdjustments.get(row[1]);
+     const label=adjustment?(adjustment.difference>0?'OP - Overpaid':'SP - Short paid'):'';
+     return [...values,label,adjustment?.reason||''];
+   }),
+   emptyMessage:'No sample records match this date range and selection.'
+ };
+ $('financialTitle').textContent=report.name;
+ $('financialPeriod').textContent=windowLabel(from,to)+' · By '+report.dateLabel.toLowerCase()+' · '+currentFinancial.selectedScope;
+ $('financialResults').innerHTML=reportResults(currentFinancial);
+}
+function generateFinancial(){
+ const from=$('financialFrom').value,to=$('financialTo').value;
+ if(!from||!to||from>to){
+   $('financialMessage').textContent='Choose a start date on or before the end date.';
+   return;
+ }
+ $('financialMessage').textContent='';
+ financialDates={from,to};
+ renderFinancial();
+}
+const documentSources={Company:'Administration',Driver:'Drivers',Equipment:'Assets'};
+const documentRecords=[
+   {category:'Driver',type:'Signed pay agreement',driver:'Jordan Ellis',date:'2026-02-09',file:'Jordan-Ellis-Pay-Agreement.pdf'},
+   {category:'Driver',type:'Safety training record',driver:'Alex Morgan',date:'2026-10-16',topic:'Defensive driving',provider:'Sample Freight Safety',file:'Alex-Morgan-Safety-Training.pdf'},
+   {category:'Driver',type:'Policy acknowledgment',driver:'Jordan Ellis',date:'2026-02-09',file:'Jordan-Ellis-Policy-Signoff.pdf'},
+   {category:'Equipment',type:'Purchase invoice',unit:'T-501',date:'2025-04-03',file:'Purchase-Invoice-T501.pdf'},
+   {category:'Equipment',type:'Vehicle registration',unit:'T-502',date:'2026-08-03',expires:'2026-12-25',file:'Registration-T502.pdf'},
+   {category:'Company',type:'Insurance policy',date:'2026-01-08',expires:'2027-01-08',file:'Auto-Liability-2026.pdf'},
+   {category:'Company',type:'MCS-90 endorsement',date:'2026-01-08',file:'MCS-90-2026.pdf'},
+   {category:'Company',type:'KYU license',date:'2026-01-15',file:'KYU-License.pdf'},
+   {category:'Company',type:'IFTA return',date:'2026-10-27',file:'IFTA-Return-2026-Q3.pdf'},
+   {category:'Company',type:'UCR registration',date:'2026-11-12',file:'UCR-Registration-2027.pdf'},
+   {category:'Company',type:'IRP cab card',unit:'T-501',date:'2026-03-01',expires:'2027-02-28',file:'IRP-Cab-Card-T501.pdf'},
+   {category:'Company',type:'Operating authority',date:'2025-03-12',file:'Operating-Authority.pdf'},
+   {category:'Company',type:'Certificate of insurance',date:'2026-01-08',expires:'2027-01-08',file:'Auto-Liability-COI.pdf'},
+   {category:'Company',type:'IFTA license',date:'2026-01-01',expires:'2026-12-31',file:'IFTA-License-2026.pdf'},
+   {category:'Company',type:'IFTA filing confirmation',date:'2026-10-27',file:'IFTA-Q3-Filing-Confirmation.pdf'},
+   {category:'Company',type:'IFTA payment receipt',date:'2026-10-27',file:'IFTA-Q3-Payment-Receipt.pdf'},
+   {category:'Company',type:'KYU filing confirmation',date:'2026-10-28',file:'KYU-Q3-Filing-Confirmation.pdf'},
+   {category:'Company',type:'KYU payment receipt',date:'2026-10-28',file:'KYU-Q3-Payment-Receipt.pdf'},
+   {category:'Company',type:'UCR payment receipt',date:'2026-11-12',file:'UCR-2027-Payment-Receipt.pdf'},
+   {category:'Company',type:'Company safety policy',date:'2026-06-01',file:'Company-Safety-Policy-2026.pdf'},
+   {category:'Equipment',type:'Title',unit:'T-501',date:'2025-04-03',file:'Title-T501.pdf'},
+   {category:'Equipment',type:'Bill of sale',unit:'T-501',date:'2025-04-03',file:'Bill-of-Sale-T501.pdf'},
+   {category:'Equipment',type:'Lease agreement',unit:'TR-204',date:'2026-05-16',expires:'2027-05-15',file:'Lease-TR204.pdf'},
+   {category:'Equipment',type:'Vehicle registration',unit:'TR-204',date:'2025-07-01',expires:'2026-06-30',file:'Registration-TR204.pdf'},
+   {category:'Driver',type:'Orientation sign-off',driver:'Jordan Ellis',date:'2026-02-09',file:'Jordan-Ellis-Orientation.pdf'},
+   {category:'Driver',type:'Signed pay agreement',driver:'Alex Morgan',date:'2026-12-15',file:''},
+   {category:'Driver',type:'Safety training record',driver:'Jordan Ellis',date:'2026-09-21',topic:'Cargo securement',provider:'Sample Freight Safety',file:'Jordan-Ellis-Cargo-Training.pdf'}
+];
+const equipmentViews=[
+ ['maintenance-logs','All maintenance logs'],
+ ['maintenance-cost','Maintenance cost by unit']
+];
+const driverViews=[
+ ['driver-onboarding','Onboarding & Sign-Offs',['Orientation sign-off','Signed pay agreement','Policy acknowledgment']],
+ ['driver-training','Training History',['Safety training record']]
+];
+function documentStatus(record){
+ if(!record.file)return 'Missing';
+ if(!record.expires)return 'On file';
+ const days=(date(record.expires)-date(auditDates.asOf))/DAY;
+ if(days<0)return 'Expired';
+ return days<=30?'Expiring':'On file';
+}
+function driverDocumentReport(view,records){
+ const [key,name,types]=view;
+ const rows=records.filter(record=>types.includes(record.type));
+ const training=key==='driver-training';
+ return {
+   id:'document-'+key,name,source:'Drivers',recordCount:rows.length,
+   headers:training?['Driver','Training topic','Provider','Date','Status','File']:['Driver','Sign-off','Date','Status','File'],
+   body:rows.map(record=>training?[record.driver,record.topic,record.provider,record.date,documentStatus(record),record.file]:
+     [record.driver,record.type,record.date,documentStatus(record),record.file]),
+   total:training?['Total: '+rows.length,'','','','','']:
+     ['Total: '+rows.length,'','','Missing: '+rows.filter(record=>!record.file).length,''],
+   note:training?'Sample training records. The date range uses the training date.':
+     'Sample onboarding records. Missing items show the date they were logged for follow-up.',
+   emptyMessage:'No sample driver records match these filters.',
+   pdfWidths:training?[101,139,139,84,77,180]:[113,165,95,111,236],pdfFontSize:9
+ };
+}
+const loadViews=[
+ ['delivered-loads','All delivered loads','Delivered'],
+ ['in-transit-loads','In-transit loads','In transit']
+];
+const documentLoads=[
+ ['2026-12-14','L-20429','T-501','Jordan Ellis','Dallas, TX','Memphis, TN','2026-12-16','Delivered'],
+ ['2026-12-17','L-20436','T-502','Alex Morgan','Des Moines, IA','Madison, WI','2026-12-18','Delivered'],
+ ['2026-12-24','L-20462','T-501','Jordan Ellis','Memphis, TN','Dallas, TX','2026-12-26','In transit'],
+ ['2026-12-25','L-20465','T-502','Alex Morgan','Chicago, IL','Minneapolis, MN','2026-12-27','In transit']
+];
+function loadDocumentReport(view,rows){
+ return {id:'document-'+(view||'loads'),name:loadViews.find(([key])=>key===view)?.[1]||'All loads',
+   recordCount:rows.length,source:'Loads module',
+   headers:['Pickup date','Load number','Truck','Driver','Pickup','Delivery','Delivery date','Status'],
+   body:rows,total:['Total loads: '+rows.length,'','','','','','',''],
+   note:'Sample loads. The date range uses the pickup date. For in-transit loads, the delivery date is scheduled.',
+   emptyMessage:'No sample loads match these filters.',
+   pdfWidths:[105,86,63,95,106,106,81,78],pdfFontSize:9
+ };
+}
+const maintenanceCosts={'WO-246.pdf':42500,'WO-319.pdf':61850};
+const maintenanceEntries=auditReports.find(report=>report.id==='maintenance').records.map(([,row])=>row);
+let currentDocuments,activeDocumentCategory;
+function documentOptions(key,records=documentRecords){
+ return [...new Set(records.map(record=>record[key]).filter(Boolean))].sort((a,b)=>a.localeCompare(b));
+}
+function documentSelections(id){
+ return Array.from($(id).querySelectorAll('input:checked'),input=>input.value);
+}
+function updateDocumentTypes(category,records){
+ if(activeDocumentCategory===category)return;
+ activeDocumentCategory=category;
+ const type=$('documentType');
+ const options=documentOptions('type',records).map(label=>'<option>'+esc(label)+'</option>').join('');
+ const loads=category==='Loads';
+ const reports=loads?loadViews:category==='Equipment'?equipmentViews:category==='Driver'?driverViews:[];
+ const views=reports.map(([value,label])=>'<option value="'+value+'">'+label+'</option>').join('');
+ const defaultLabel=loads?'All loads':category==='Driver'?'Driver Document Summary':'All document types';
+ type.innerHTML='<option value="">'+defaultLabel+'</option>'+views+options;
+ type.value='';
+}
+function equipmentDocumentReport(view,rows){
+ const costMode=view==='maintenance-cost';
+ const name=equipmentViews.find(([key])=>key===view)[1];
+ const costs=rows.reduce((sum,row)=>sum+(maintenanceCosts[row[5]]??0),0);
+ const grouped=new Map();
+ for(const row of rows){
+   const unit=row[1];
+   const entry=grouped.get(unit)||{count:0,cost:0};
+   entry.count++;
+   entry.cost+=maintenanceCosts[row[5]]??0;
+   grouped.set(unit,entry);
+ }
+ return {
+   id:'document-'+view,name,recordCount:rows.length,source:'Assets / Maintenance',
+   headers:costMode?['Unit','Service entries','Maintenance cost']:
+     ['Service date','Unit','Odometer (mi)','Work performed','Provider','Cost'],
+   body:costMode?[...grouped].sort(([a],[b])=>a.localeCompare(b)).map(([unit,{count,cost}])=>[unit,count,financialMoney.format(cost/100)]):
+     rows.map(row=>[...row.slice(0,5),financialMoney.format((maintenanceCosts[row[5]]??0)/100)]),
+   total:costMode?['Total',rows.length,financialMoney.format(costs/100)]:
+     ['Total','','','','',financialMoney.format(costs/100)],
+   note:'Sample maintenance activity. The date range uses the service date.',
+   emptyMessage:'No sample maintenance entries match these filters.',
+   pdfWidths:costMode?[300,190,230]:[98,68,92,224,133,105],pdfFontSize:9
+ };
+}
+function renderDocumentCenter(){
+ const from=$('documentFrom').value,to=$('documentTo').value;
+ if(from&&to&&from>to){
+   $('documentMessage').textContent='Choose a start date on or before the end date.';
+   return;
+ }
+ $('documentMessage').textContent='';
+ const category=$('documentCategory').value;
+ const categoryRecords=category?documentRecords.filter(record=>record.category===category):documentRecords;
+ updateDocumentTypes(category,categoryRecords);
+ const type=$('documentType').value;
+ const loadsView=category==='Loads';
+ const maintenanceView=category==='Equipment'&&equipmentViews.some(([value])=>value===type);
+ const driverView=category==='Driver'?driverViews.find(([value])=>value===type):null;
+ const documentView=!loadsView&&!maintenanceView;
+ const statusFilter=documentView?$('documentStatus').value:'';
+ $('documentStatusFilter').hidden=!documentView;
+ $('documentUnitFilter').hidden=category==='Driver';
+ $('documentDriverFilter').hidden=category==='Equipment';
+ $('documentFromLabel').textContent=loadsView?'Pickup From':maintenanceView?'Service From':'Document From';
+ $('documentToLabel').textContent=loadsView?'Pickup To':maintenanceView?'Service To':'Document To';
+ const units=category==='Driver'?[]:documentSelections('documentUnits');
+ const drivers=category==='Equipment'?[]:documentSelections('documentDrivers');
+ const search=$('documentSearch').value.trim().toLowerCase();
+ const selectLabel=(items,all)=>items.length===0?all:items.length===1?items[0]:items.length+' selected';
+ $('documentUnitSummary').textContent=selectLabel(units,'All units');
+ $('documentDriverSummary').textContent=selectLabel(drivers,'All drivers');
+ const records=categoryRecords.filter(record=>
+   ((!units.length&&!drivers.length)||units.includes(record.unit)||drivers.includes(record.driver))&&
+   (!type||driverView||record.type===type)&&(!statusFilter||documentStatus(record)===statusFilter)&&
+   (!from||record.date>=from)&&(!to||record.date<=to)&&
+   (!search||[record.type,record.file,record.unit,record.driver,record.topic,record.provider].some(value=>value?.toLowerCase().includes(search)))
+ ).sort((a,b)=>b.date.localeCompare(a.date)||a.file.localeCompare(b.file));
+ const formatDate=value=>preciseDate.format(date(value));
+ const period=from&&to?windowLabel(from,to):from?'From '+formatDate(from):to?'Through '+formatDate(to):(loadsView?'All pickup dates':maintenanceView?'All service dates':'All document dates');
+ const selection=[units.length?units.length+' unit(s)':'',drivers.length?drivers.length+' driver(s)':'',category,maintenanceView||loadsView||driverView?'':type,statusFilter,search?'Search: '+search.slice(0,45):''].filter(Boolean);
+ const inventory={id:'document-center',name:'Document Center',recordCount:records.length,
+   source:documentSources[category]||'Administration, Drivers, and Assets',
+   headers:['Category','Document type','Driver','Unit','Document date','Expiration date','Status','File'],
+   body:records.map(record=>[record.category,record.type,record.driver||'',record.unit||'',record.date,record.expires||'',
+     documentStatus(record),record.file]),
+   total:['Total: '+records.length,'','','','','','',''],
+   emptyMessage:'No sample documents match these filters.',
+   note:'Sample document inventory. Expiring means due within 30 days of the sample date. Missing items show the follow-up date.',
+   pdfWidths:[66,135,97,56,76,76,61,153],pdfFontSize:8.5
+ };
+ const view=maintenanceView?equipmentDocumentReport(type,maintenanceEntries.filter(row=>
+   (!units.length||units.includes(row[1]))&&(!from||row[0]>=from)&&(!to||row[0]<=to)&&
+   (!search||row.some(value=>value.toLowerCase().includes(search)))
+ ).sort((a,b)=>b[0].localeCompare(a[0]))):driverView?driverDocumentReport(driverView,records):inventory;
+ const status=loadViews.find(([key])=>key===type)?.[2];
+ const shown=loadsView?loadDocumentReport(type,documentLoads.filter(row=>
+   (!status||row[7]===status)&&((!units.length&&!drivers.length)||units.includes(row[2])||drivers.includes(row[3]))&&
+   (!from||row[0]>=from)&&(!to||row[0]<=to)&&(!search||row.some(value=>value.toLowerCase().includes(search)))
+ ).sort((a,b)=>b[0].localeCompare(a[0]))):view;
+ currentDocuments={...shown,from,to,period,selectedScope:selection.join(' | ')||'All documents'};
+ $('documentTitle').textContent=maintenanceView||loadsView||driverView?shown.name:category==='Driver'?'Driver Document Summary':'Documents';
+ $('documentSource').textContent='TMS source: '+shown.source;
+ $('documentPeriod').textContent=period+' · '+shown.recordCount+(loadsView?' loads':maintenanceView?' service entries':driverView?' records':' documents');
+ $('documentResults').innerHTML=reportResults(currentDocuments);
+}
+function initializeDocumentCenter(){
+ for(const [id,key] of [['documentUnits','unit'],['documentDrivers','driver']]){
+   const options=key==='unit'?[...new Set([...documentOptions(key),...maintenanceEntries.map(row=>row[1])])].sort():documentOptions(key);
+   $(id).innerHTML=options.map(value=>'<label><input type="checkbox" value="'+esc(value)+'"> '+esc(value)+'</label>').join('');
+ }
+ const categories=[...documentOptions('category'),'Loads'].sort();
+ $('documentCategory').innerHTML='<option value="">All categories</option>'+categories.map(value=>'<option>'+esc(value)+'</option>').join('');
+ const form=$('documentFilters');
+ form.addEventListener('submit',event=>{event.preventDefault();renderDocumentCenter()});
+ form.addEventListener('change',renderDocumentCenter);
+ $('documentSearch').addEventListener('input',renderDocumentCenter);
+ $('resetDocumentFilters').addEventListener('click',()=>{form.reset();renderDocumentCenter()});
+ $('documentPDF').addEventListener('click',()=>download(currentDocuments,'pdf'));
+ $('documentCSV').addEventListener('click',()=>download(currentDocuments,'csv'));
+ $('documentCompany').innerHTML=companyHeader();
+ renderDocumentCenter();
+}
+const iftaStates=['Illinois','Iowa','Kentucky','Minnesota','Wisconsin'];
+const iftaUnits=['T-501','T-502','T-503'];
+const iftaHeaders=['State','Mileage (mi)','Gallons','MPG'];
+let currentIFTA;
+function iftaActivity(from,to,trucks){
+ const totals=new Map();
+ const firstDay=date(first);
+ const sampleEnd=date(auditDates.asOf);
+ const end=Math.min(date(to),sampleEnd);
+ for(let day=Math.max(date(from),firstDay);day<=end;day+=DAY){
+   const elapsed=(day-firstDay)/DAY;
+   iftaUnits.forEach((unit,index)=>{
+     if(trucks.length&&!trucks.includes(unit))return;
+     if((elapsed+index)%7===6)return;
+     const state=iftaStates[(elapsed+index*2)%iftaStates.length];
+     const miles=125+(elapsed*29+index*47)%330;
+     const fuelTenths=(elapsed+index)%3===0?720+(elapsed*23+index*37)%680:0;
+     const total=totals.get(state)||{miles:0,fuelTenths:0};
+     total.miles+=miles;
+     total.fuelTenths+=fuelTenths;
+     totals.set(state,total);
+   });
+ }
+ return [...totals].sort(([a],[b])=>a.localeCompare(b));
+}
+function renderIFTA(){
+ const from=$('iftaFrom').value,to=$('iftaTo').value;
+ if(!from||!to||from>to){
+   $('iftaMessage').textContent='Choose a start date on or before the end date.';
+   return;
+ }
+ $('iftaMessage').textContent='';
+ const trucks=documentSelections('iftaUnits');
+ const scope=trucks.length?trucks.join(', '):'All trucks';
+ $('iftaUnitSummary').textContent=trucks.length>1?trucks.length+' trucks selected':scope;
+ const rows=iftaActivity(from,to,trucks);
+ const formatRow=(state,miles,fuelTenths)=>{
+   const gallons=fuelTenths/10;
+   return [state,units(miles),units(gallons),gallons>0?(miles/gallons).toFixed(2):'N/A'];
+ };
+ const fleetMiles=rows.reduce((sum,[,row])=>sum+row.miles,0);
+ const fleetFuel=rows.reduce((sum,[,row])=>sum+row.fuelTenths,0);
+ currentIFTA={id:'ifta-mileage-fuel',name:'IFTA Mileage & Fuel',from,to,selectedScope:scope,
+   headers:iftaHeaders,body:rows.map(([state,{miles,fuelTenths}])=>formatRow(state,miles,fuelTenths)),
+   total:formatRow('Total',fleetMiles,fleetFuel),
+   emptyMessage:'No sample mileage or fuel records match these filters.',
+   note:'MPG is miles divided by gallons purchased within the selection. Sample records run through '+auditDates.asOf+'.',
+   pdfWidths:[270,150,150,150]
+ };
+ $('iftaPeriod').textContent=windowLabel(from,to)+' · '+scope;
+ $('iftaResults').innerHTML=reportResults(currentIFTA);
+ return currentIFTA;
+}
+const reportHistoryKey='sawa-tms-report-history-v1';
+const historyTime=new Intl.DateTimeFormat('en-US',{dateStyle:'medium',timeStyle:'short',timeZone:'America/Chicago'});
+let activeReportSection='executive',savedReports=[];
+function restoreReportHistory(){
+ try{
+   const stored=localStorage.getItem(reportHistoryKey);
+   const entries=stored?JSON.parse(stored):JSON.parse(localStorage.getItem('sawa-tms-ifta-history-v1')||'[]')
+     .map(entry=>({...entry,section:'ifta'}));
+   if(Array.isArray(entries))savedReports=entries.filter(entry=>entry?.section&&entry.report?.id&&
+     Array.isArray(entry.report.headers)&&Array.isArray(entry.report.body)&&Number.isFinite(Date.parse(entry.generatedAt)));
+ }catch{
+   $('reportHistoryStatus').textContent='Saved reports are unavailable in this browser.';
+ }
+ renderReportHistory();
+}
+function savedReportPeriod(report){
+ if(report.id==='alerts')return 'As of '+preciseDate.format(date(report.asOf));
+ return report.period||(report.from&&report.to?windowLabel(report.from,report.to):'All dates');
+}
+function renderReportHistory(){
+ const ifta=activeReportSection==='ifta';
+ const action=(index,key,label,style='btn')=>'<button type="button" class="'+style+'" data-history-index="'+index
+   +'" data-history-action="'+key+'">'+esc(label)+'</button>';
+ const totalsHeaders=ifta?'<th scope="col">Mileage (mi)</th><th scope="col">Gallons</th><th scope="col">MPG</th>':'';
+ $('reportHistoryColumns').innerHTML='<tr><th scope="col">Report</th><th scope="col">Reporting period</th><th scope="col">Selection</th>'
+   +'<th scope="col">Generated (CT)</th>'+totalsHeaders+'<th scope="col">Actions</th></tr>';
+ const rows=savedReports.map((entry,index)=>({entry,index})).filter(({entry})=>entry.section===activeReportSection);
+ $('reportHistoryRows').innerHTML=rows.length?rows.map(({entry:{report,generatedAt},index})=>{
+   const values=[report.selectedScope||'All records',historyTime.format(new Date(generatedAt)),...(ifta?report.total.slice(1):[])];
+   return '<tr><td>'+esc(report.name)+'</td><td>'+action(index,'view',savedReportPeriod(report),'ifta-period-link')+'</td>'
+     +values.map(value=>'<td>'+esc(value)+'</td>').join('')+'<td><div class="actions">'
+     +action(index,'view','View')+action(index,'pdf','PDF')+action(index,'csv','CSV')+'</div></td></tr>';
+ }).join(''):'<tr><td colspan="'+(ifta?8:5)+'">No saved reports yet.</td></tr>';
+}
+function saveReportSnapshot(report,section){
+ const {id,name,from,to,headers,body,total,note,pdfWidths,pdfFontSize,dateLabel,period,asOf,source,selectedScope,emptyMessage}=report;
+ const snapshot={id,name,from,to,headers,body,total,note,pdfWidths,pdfFontSize,dateLabel,period,asOf,source,selectedScope,emptyMessage};
+ if(section==='executive'){
+   snapshot.from=from??applied.from;
+   snapshot.to=to??applied.to;
+ }
+ if(section==='documents')snapshot.asOf=auditDates.asOf;
+ if(id==='truck-profit')snapshot.downloadSelection=truckDownloadSelection();
+ savedReports.unshift({section,report:snapshot,generatedAt:new Date().toISOString()});
+ try{
+   localStorage.setItem(reportHistoryKey,JSON.stringify(savedReports));
+   $('reportHistoryStatus').textContent='Saved '+name+'.';
+ }catch{
+   $('reportHistoryStatus').textContent='Report available for this session. Your browser blocked saving it for later.';
+ }
+ renderReportHistory();
+ $('reportHistory').focus();
+}
+function handleReportHistoryAction(event){
+ const button=event.target.closest('button[data-history-action]');
+ if(!button)return;
+ const entry=savedReports[Number(button.dataset.historyIndex)];
+ if(!entry)return;
+ const {report,section,generatedAt}=entry;
+ const action=button.dataset.historyAction;
+ if(action==='view'){
+   $('savedReportPreview').hidden=false;
+   $('savedReportTitle').textContent=report.name;
+   $('savedReportCaption').textContent=savedReportPeriod(report)+' · '+(report.selectedScope||'All records')+' · Generated '+historyTime.format(new Date(generatedAt))+' CT';
+   const total=report.total||['Total: '+report.body.length,...report.headers.slice(1).map(()=>'')];
+   $('savedReportResults').innerHTML=reportResults({...report,total,emptyMessage:report.emptyMessage||'No records match this report.'});
+   $('savedReportPreview').focus();
+ }else if(section==='safety'){
+   downloadSafetyReport(report,action);
+ }else{
+   download(report,action);
+ }
+}
+function initializeIFTA(){
+ $('iftaFrom').value='2026-07-01';
+ $('iftaTo').value='2026-09-30';
+ $('iftaUnits').innerHTML=iftaUnits.map(unit=>'<label><input type="checkbox" value="'+unit+'"> '+unit+'</label>').join('');
+ $('iftaFilters').addEventListener('change',event=>{
+   if(event.target.type==='checkbox'){
+     $('iftaTruckPicker').open=false;
+     $('iftaUnitSummary').focus();
+   }
+   renderIFTA();
+ });
+ $('iftaFilters').addEventListener('submit',event=>{
+   event.preventDefault();
+   const report=renderIFTA();
+   if(report)saveReportSnapshot(report,'ifta');
+ });
+ $('iftaCompany').innerHTML=companyHeader();
+ $('iftaPDF').addEventListener('click',()=>download(currentIFTA,'pdf'));
+ $('iftaCSV').addEventListener('click',()=>download(currentIFTA,'csv'));
+ renderIFTA();
+}
+const reportSections=[
+ ['executive','executiveView','showExecutive','Executive'],
+ ['financial','financialView','showFinancial','Financial'],
+ ['safety','safetyView','showAudit','Safety & Compliance'],
+ ['ifta','iftaView','showIFTA','IFTA'],
+ ['documents','documentsView','showDocuments','Document Center']
+];
+function showSection(section){
+ activeReportSection=section;
+ $('savedReportPreview').hidden=true;
+ $('reportHistoryStatus').textContent='';
+ renderReportHistory();
+ for(const [id,view,button,label] of reportSections){
+   const selected=id===section;
+   $(view).hidden=!selected;
+   $(button).setAttribute('aria-pressed',String(selected));
+   if(selected)$('headerLocation').textContent='Reports / '+label;
+ }
+}
+function truckDownloadSelection(){
+ return '-'+(truckFilters.unit||'all-trucks');
+}
+function download(report,format){
+ const content=format==='pdf'?pdf(report):encodeCSV(report);
+ const url=URL.createObjectURL(new Blob([content],{type:format==='pdf'?'application/pdf':'text/csv;charset=utf-8'}));
+ const link=document.createElement('a');
+ const selection=report.id==='truck-profit'?(report.downloadSelection||truckDownloadSelection()):'';
+ link.href=url;link.download='SAWA-TMS-'+report.id+selection+'-'+((report.from??applied.from)||'any')+'-to-'+((report.to??applied.to)||'any')+'.'+format;link.click();
+ setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+$('from').min='2026-01-01';$('from').max=last;
+$('to').min='2026-01-01';$('to').max=last;
+$('from').value=applied.from;$('to').value=applied.to;
+$('dateForm').addEventListener('submit',e=>{
+ e.preventDefault();
+ const from=$('from').value,to=$('to').value;
+ if(!from||!to||from>to||from<'2026-01-01'||to>last){
+   $('message').textContent='Choose a 2026 date range with the start date on or before the end date.';return;
+ }
+ $('message').textContent='';applied={from,to};render();
+});
+$('executiveType').addEventListener('change',renderExecutiveReports);
+$('metrics').addEventListener('click',event=>{
+ const link=event.target.closest('a[data-executive-report]');
+ const selector=$('executiveType');
+ if(link&&selector.value&&selector.value!==link.dataset.executiveReport){
+   selector.value=link.dataset.executiveReport;
+   renderExecutiveReports();
+ }
+});
+$('reports').addEventListener('change',event=>{
+ const {id,value}=event.target;
+ if(id==='truckUnit')truckFilters.unit=value;
+ else if(id==='truckDateFrom'||id==='truckDateTo'){
+   const from=$('truckDateFrom').value,to=$('truckDateTo').value;
+   const valid=from&&to&&from<=to&&from>=applied.from&&to<=applied.to;
+   $('truckDateMessage').hidden=Boolean(valid);
+   $('truckDateMessage').textContent=valid?'':'Choose a start and end date within the Executive date range, with the start date on or before the end date.';
+   if(!valid)return;
+   const fullRange=from===applied.from&&to===applied.to;
+   truckFilters.from=fullRange?'':from;
+   truckFilters.to=fullRange?'':to;
+ }
+ else return;
+ const report=currentReports.find(report=>report.id==='truck-profit');
+ const view=truckReportView(report);
+ $('truckPeriodCaption').textContent=windowLabel(view.from,view.to);
+ $('truckReportResults').innerHTML=reportResults(view);
+});
+$('reports').addEventListener('click',e=>{
+ const button=e.target.closest('button[data-report]');
+ if(!button)return;
+ const report=currentReports.find(r=>r.id===button.dataset.report);
+ if(!report)return;
+ const view=report.id==='truck-profit'?truckReportView(report):report;
+ if(button.dataset.format==='save')saveReportSnapshot(view,'executive');
+ else download(view,button.dataset.format);
+});
+$('auditReport').innerHTML=auditReports.map(report=>'<option value="'+report.id+'">'+esc(report.name)+'</option>').join('');
+$('auditDate').value=auditDates.asOf;
+function generateAudit(){
+ const asOf=$('auditDate').value, from=$('evidenceFrom').value, to=$('evidenceTo').value;
+ const invalid=!asOf||from>(to||asOf)||(to&&to>asOf);
+ $('auditFilterMessage').textContent=invalid?'Choose an evidence range that ends on or before the audit date.':'';
+ if(invalid){
+   $('auditReport').value=currentAudit.id;
+   $('auditScope').value=currentAudit.selectedScope;
+   return;
+ }
+ auditDates={asOf,from,to};
+ renderAudit();
+}
+$('auditDateForm').addEventListener('submit',event=>{
+ event.preventDefault();
+ generateAudit();
+});
+$('auditReport').addEventListener('change',generateAudit);
+$('auditScope').addEventListener('change',generateAudit);
+for(const [id,,button] of reportSections)$(button).addEventListener('click',()=>showSection(id));
+$('financialReport').innerHTML=financialReports.map(report=>'<option value="'+report.id+'">'+esc(report.name)+'</option>').join('');
+$('financialFrom').value=financialDates.from;
+$('financialTo').value=financialDates.to;
+$('financialReport').addEventListener('change',renderFinancial);
+$('financialScope').addEventListener('change',renderFinancial);
+$('financialFilters').addEventListener('submit',event=>{
+ event.preventDefault();
+ generateFinancial();
+});
+$('financialPDF').addEventListener('click',()=>download(currentFinancial,'pdf'));
+$('financialCSV').addEventListener('click',()=>download(currentFinancial,'csv'));
+$('financialCompany').innerHTML=companyHeader();
+renderFinancial();
+$('auditPDF').addEventListener('click',()=>downloadSafetyReport(currentAudit,'pdf'));
+$('auditCSV').addEventListener('click',()=>downloadSafetyReport(currentAudit,'csv'));
+$('chartCompany').innerHTML=companyHeader();
+$('auditCompany').innerHTML=companyHeader();
+$('showReadiness').addEventListener('click',()=>showSafetySection(false));
+$('showAlerts').addEventListener('click',()=>showSafetySection(true));
+$('alertAsOf').value=auditDates.asOf;
+for(const id of ['alertAsOf','alertCategory','alertStatus'])$(id).addEventListener('change',renderAlerts);
+$('alertPDF').addEventListener('click',()=>downloadSafetyReport(currentAlerts,'pdf'));
+$('alertCSV').addEventListener('click',()=>downloadSafetyReport(currentAlerts,'csv'));
+$('alertCompany').innerHTML=companyHeader();
+$('alertColumns').innerHTML='<tr>'+alertHeaders.map(value=>'<th scope="col">'+esc(value)+'</th>').join('')+'</tr>';
+$('alertNote').textContent=alertNote;
+renderAlerts();
+renderAudit();
+render();
+initializeDocumentCenter();
+initializeIFTA();
+$('financialSave').addEventListener('click',()=>saveReportSnapshot(currentFinancial,'financial'));
+$('auditSave').addEventListener('click',()=>saveReportSnapshot(currentAudit,'safety'));
+$('alertSave').addEventListener('click',()=>saveReportSnapshot(currentAlerts,'safety'));
+$('documentSave').addEventListener('click',()=>saveReportSnapshot(currentDocuments,'documents'));
+$('reportHistoryRows').addEventListener('click',handleReportHistoryAction);
+$('closeSavedReport').addEventListener('click',()=>{
+ $('savedReportPreview').hidden=true;
+ $('reportHistory').focus();
+});
+restoreReportHistory();
+</script>
+</body>
+</html>
